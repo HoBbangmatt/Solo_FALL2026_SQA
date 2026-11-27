@@ -1,0 +1,69 @@
+== Parser unit tests ==
+testMultidoc2SingleDic (TEST_PARSING.TestParseMultidocs.testMultidoc2SingleDic) ... ok
+testMultidocV1 (TEST_PARSING.TestParseMultidocs.testMultidocV1) ... ok
+testMultidocV2 (TEST_PARSING.TestParseMultidocs.testMultidocV2) ... ok
+testK8SYAMLValidity1 (TEST_PARSING.TestParsing.testK8SYAMLValidity1) ... ok
+testK8SYAMLValidity2 (TEST_PARSING.TestParsing.testK8SYAMLValidity2) ... ok
+testK8SYAMLValidity3 (TEST_PARSING.TestParsing.testK8SYAMLValidity3) ... ok
+testK8SYAMLValidity4 (TEST_PARSING.TestParsing.testK8SYAMLValidity4) ... ok
+testK8SYAMLValidity5 (TEST_PARSING.TestParsing.testK8SYAMLValidity5) ... ok
+testK8SYAMLValidity6 (TEST_PARSING.TestParsing.testK8SYAMLValidity6) ... ok
+testK8SYAMLValidity7 (TEST_PARSING.TestParsing.testK8SYAMLValidity7) ... ok
+testK8SYAMLValidity8 (TEST_PARSING.TestParsing.testK8SYAMLValidity8) ... ok
+testK8SYAMLValidity9 (TEST_PARSING.TestParsing.testK8SYAMLValidity9) ... ok
+testKeyCount (TEST_PARSING.TestParsing.testKeyCount) ... ok
+testKeyExtraction (TEST_PARSING.TestParsing.testKeyExtraction) ... ok
+testKeyPath1 (TEST_PARSING.TestParsing.testKeyPath1) ... ok
+testKeyPath2 (TEST_PARSING.TestParsing.testKeyPath2) ... ok
+testKeyPathLength (TEST_PARSING.TestParsing.testKeyPathLength) ... ok
+testValueCount (TEST_PARSING.TestParsing.testValueCount) ... ok
+testValueFromKey1 (TEST_PARSING.TestParsing.testValueFromKey1) ... ok
+testValueFromKey2 (TEST_PARSING.TestParsing.testValueFromKey2) ... ok
+testValueFromKey3 (TEST_PARSING.TestParsing.testValueFromKey3) ... ok
+testValueFromKey4 (TEST_PARSING.TestParsing.testValueFromKey4) ... ok
+testValueFromKey5 (TEST_PARSING.TestParsing.testValueFromKey5) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 3.521s
+
+OK
+
+== Fuzzing ==
+TraceLedger fuzz | Python 3.13.1 | seed 47106710 | 960 cases
+parser.keyMiner                        96 passed    0 mismatches    0 exceptions
+parser.getKeyRecursively               96 passed    0 mismatches    0 exceptions
+parser.getValuesRecursively            96 passed    0 mismatches    0 exceptions
+parser.getValsFromKey                  96 passed    0 mismatches    0 exceptions
+parser.readYAMLAsStr                   96 passed    0 mismatches    0 exceptions
+parser.count_initial_comment_line      96 passed    0 mismatches    0 exceptions
+parser.update_json_paths               96 passed    0 mismatches    0 exceptions
+parser.getSingleDict4MultiDocs         96 passed    0 mismatches    0 exceptions
+graphtaint.getYAMLFiles                96 passed    0 mismatches    0 exceptions
+graphtaint.getSHFiles                  96 passed    0 mismatches    0 exceptions
+Total failures: 0
+
+== Forensic verification ==
+Verified 7,486 records against receipt SHA-256 7e31d670c6b1f312a4ee02c72bc48f1bb7cdb73f4feac985c47328ad414b8a69
+Matched 2,782 call spans and 960 cases across 10 methods.
+
+== Branch coverage ==
+Name            Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------
+forensics.py      129     24     14      3    81%   57-59, 87-89, 139-145, 162, 166, 171-179
+fuzz.py           131      5     22      2    95%   23, 161-163, 197
+graphtaint.py     143    108     80      2    22%   18->16, 24-28, 31-36, 40-54, 61-66, 77-105, 114->112, 121-124, 127-137, 147-163, 171-183, 193-206
+parser.py         255     58    126      9    78%   26-29, 59, 125-128, 144-152, 163-168, 172->177, 186->198, 191->186, 194->186, 199, 224, 236, 277-311, 353-354
+-----------------------------------------------------------
+TOTAL             658    195    242     16    67%
+
+== Regression and journal checks ==
+Killed: Depth leaks into later siblings | 12 failed assertions | first: parser.getKeyRecursively/000
+Killed: Indented comments stop counting | 11 failed assertions | first: parser.count_initial_comment_line/001
+Mutation checks: 2/2 detected
+Altered record rejected: journal mismatch at record 2
+
+Parser unit tests: PASS
+Fuzzing: PASS
+Forensic verification: PASS
+Branch coverage: PASS
+Regression and journal checks: PASS
